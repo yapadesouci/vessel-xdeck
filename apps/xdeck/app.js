@@ -14,11 +14,15 @@ vessel.sections.setActive('feed');
 vessel.sections.onSelect(id => switchView(id));
 switchView('feed');   // don't wait for onSelect
 
+let _activeView = null;
 async function switchView(id) {
+  if (_activeView === id) return;
+  _activeView = id;
   app.innerHTML = '';
   if (id === 'settings') {
     await renderSettings(app, () => switchView('feed'));
   } else {
     await renderBoard(app);
   }
+  _activeView = null;
 }
