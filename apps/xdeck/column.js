@@ -9,10 +9,10 @@ export function createColumn(div, col, settings) {
 }
 
 async function _renderColumn(div, col, settings) {
+  div.innerHTML = '';
   const header  = _buildHeader(div, col);
   const stateEl = document.createElement('div');
   stateEl.className = 'xd-col-tweets';
-  div.innerHTML = '';
   div.appendChild(header);
   div.appendChild(stateEl);
 
@@ -32,15 +32,15 @@ async function _renderColumn(div, col, settings) {
     col.accounts.map(h => fetchTimeline(h, settings).then(tweets => ({ handle: h, tweets })))
   );
 
-  // Use index from original map — clean, unambiguous
-  const ok     = results.map((r, i) => r.status === 'fulfilled' ? r.value : null).filter(Boolean);
+  // Use index from original map — col.accounts[i] gives the handle for rejected results
+  const ok     = results.map(r => r.status === 'fulfilled' ? r.value : null).filter(Boolean);
   const failed = results
     .map((r, i) => r.status === 'rejected' ? { handle: col.accounts[i], error: r.reason } : null)
     .filter(Boolean);
 
-  // Rebuild: header + optional error tags + tweet list
+  // Rebuild content area; reuse existing header node (avoids duplicate event listeners)
   div.innerHTML = '';
-  div.appendChild(_buildHeader(div, col));
+  div.appendChild(header);
 
   if (failed.length && ok.length) {
     // Partial failure — show per-account tags
@@ -150,8 +150,8 @@ function _showColState(el, msg) {
 }
 
 function _showNetworkError(el, retryFn) {
-  el.innerHTML = `<div class="xd-col-state">Failed to load<br/><button class="vs-btn vs-btn-soft vs-btn-sm" id="retry-btn">Retry</button></div>`;
-  el.querySelector('#retry-btn').addEventListener('click', retryFn);
+  el.innerHTML = `<div class="xd-col-state">Failed to load<br/><button class="vs-btn vs-btn-soft vs-btn-sm xd-retry-btn">Retry</button></div>`;
+  el.querySelector('.xd-retry-btn').addEventListener('click', retryFn);
 }
 
 function _errLabel(err) {
@@ -168,6 +168,7 @@ function _allFailedMessage(failed) {
   return 'Failed to load';
 }
 
+// Safe for text content only — does not encode " so do not use in attribute values
 function escHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
