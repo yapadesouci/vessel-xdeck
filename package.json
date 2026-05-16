@@ -1,0 +1,9 @@
+{
+  "name": "vessel-xdeck",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "pack": "node scripts/pack.js",
+    "test": "node --test apps/xdeck/tests/"
+  }
+}

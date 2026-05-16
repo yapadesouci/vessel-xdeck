@@ -1,0 +1,15 @@
+{
+  "id": "vessel-xdeck",
+  "name": "XDeck",
+  "version": "1.0.0",
+  "author": "vessel",
+  "description": "Multi-column Twitter timeline dashboard.",
+  "apps": [
+    {
+      "id": "xdeck",
+      "name": "XDeck",
+      "entry": "apps/xdeck/index.html",
+      "permissions": ["storage"]
+    }
+  ]
+}
