@@ -7,8 +7,8 @@ const app = document.getElementById('app');
 await vessel.ready();
 
 vessel.sections.set([
-  { id: 'feed',     label: 'Feed'     },
-  { id: 'settings', label: 'Settings' }
+  { id: 'feed',     name: 'Feed'     },
+  { id: 'settings', name: 'Settings' }
 ]);
 vessel.sections.setActive('feed');
 vessel.sections.onSelect(id => switchView(id));
