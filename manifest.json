@@ -8,8 +8,7 @@
     {
       "id": "xdeck",
       "name": "XDeck",
-      "entry": "apps/xdeck/index.html",
-      "permissions": ["storage"]
+"permissions": ["storage"]
     }
   ]
 }

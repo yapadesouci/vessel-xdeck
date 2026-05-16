@@ -1,0 +1,16 @@
+node_modules/
+dist/
+out/
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+
+# Claude Code / Superpowers
+.claude/*
+!.claude/skills/
+.superpowers/
+
+# Docs (local plans)
+docs/superpowers/
