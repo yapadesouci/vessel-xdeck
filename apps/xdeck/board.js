@@ -2,7 +2,7 @@
 import { getColumns, setColumns, getSettings } from './state.js';
 import { createColumn } from './column.js';
 
-function _uid() {
+function randomUUID() {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
     const r = Math.random() * 16 | 0;
     return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
@@ -200,7 +200,7 @@ function _openPanel({ mode, col }) {
       if (!staged.name.trim()) { panel.querySelector('#panel-name').focus(); return; }
       const allCols = await getColumns();
       if (mode === 'add') {
-        allCols.push({ id: _uid(), name: staged.name.trim(), accounts: staged.accounts });
+        allCols.push({ id: randomUUID(), name: staged.name.trim(), accounts: staged.accounts });
       } else {
         const idx = allCols.findIndex(c => c.id === col.id);
         if (idx !== -1) allCols[idx] = { ...allCols[idx], name: staged.name.trim(), accounts: staged.accounts };
