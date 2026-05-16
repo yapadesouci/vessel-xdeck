@@ -5,9 +5,10 @@ import { createColumn } from './column.js';
 // Module-level state, cleared on each render()
 let _colHandles = {};   // colId → { div, refresh }
 let _escHandler = null;
+let _container  = null; // set by render(); used by save/delete paths to re-render
 
 export async function render(container) {
-  // Full teardown
+  _container = container;
   _teardown(container);
 
   const [columns, settings] = await Promise.all([getColumns(), getSettings()]);
@@ -82,9 +83,9 @@ function _buildTopbar(columns, settings) {
     tab.className = 'xd-tab';
     tab.innerHTML = `
       <span>${escHtml(col.name || 'Untitled')}</span>
-      <button class="xd-tab-close xd-icon-btn" data-col-id="${col.id}" title="Remove column">×</button>
+      <button class="xd-tab-close xd-icon-btn" title="Remove column">×</button>
     `;
-    tab.querySelector('span').addEventListener('click', () => openEditPanel(col.id, columns));
+    tab.querySelector('span').addEventListener('click', () => openEditPanel(col.id));
     tab.querySelector('.xd-tab-close').addEventListener('click', e => {
       e.stopPropagation();
       _confirmRemoveColumn(col.id);
@@ -101,19 +102,19 @@ function _buildTopbar(columns, settings) {
   return bar;
 }
 
-async function openEditPanel(colId, columns) {
-  const cols    = columns ?? await getColumns();
-  const col     = cols.find(c => c.id === colId);
+async function openEditPanel(colId) {
+  const cols = await getColumns();
+  const col  = cols.find(c => c.id === colId);
   if (!col) return;
-  _openPanel({ mode: 'edit', col, cols });
+  _openPanel({ mode: 'edit', col });
 }
 
 function openAddPanel() {
   _openPanel({ mode: 'add', col: { id: null, name: '', accounts: [] }, cols: null });
 }
 
-function _openPanel({ mode, col, cols }) {
-  const boardArea = document.querySelector('.xd-board-area');
+function _openPanel({ mode, col }) {
+  const boardArea = _container?.querySelector('.xd-board-area');
   if (!boardArea) return;
 
   // Remove existing panel
@@ -199,7 +200,7 @@ function _openPanel({ mode, col, cols }) {
       }
       await setColumns(allCols);
       closePanel();
-      await render(document.getElementById('app'));  // full re-render
+      await render(_container);  // full re-render
     });
 
     if (mode === 'edit') {
@@ -220,7 +221,7 @@ function _openPanel({ mode, col, cols }) {
       const allCols = await getColumns();
       await setColumns(allCols.filter(c => c.id !== col.id));
       closePanel();
-      await render(document.getElementById('app'));
+      await render(_container);
     });
     delZone.querySelector('#btn-del-cancel').addEventListener('click', _showDelButton);
   }
@@ -253,7 +254,7 @@ function closePanel() {
 async function _confirmRemoveColumn(colId) {
   const allCols = await getColumns();
   await setColumns(allCols.filter(c => c.id !== colId));
-  await render(document.getElementById('app'));
+  await render(_container);
 }
 
 function escHtml(str) {
