@@ -1,0 +1,359 @@
+/* apps/xdeck/app.css */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--vs-text);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--vs-bg);
+}
+
+/* ── Top bar ─────────────────────────────────────────────── */
+.xd-topbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--vs-border);
+  background: var(--vs-bg);
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.xd-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--vs-bg-soft);
+  border: 1px solid var(--vs-border);
+  color: var(--vs-text);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.xd-tab:hover { border-color: var(--vs-border-strong); }
+
+.xd-tab-close {
+  color: var(--vs-text-faint);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.xd-tab-close:hover { color: var(--vs-text); }
+
+/* ── Board area (scroll + panel) ────────────────────────── */
+.xd-board-area {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.xd-scroll {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 0;
+}
+
+/* ── Column ─────────────────────────────────────────────── */
+.xd-column {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  min-width: 300px;
+  height: 100%;
+  border-right: 1px solid var(--vs-border);
+  background: var(--vs-bg);
+}
+
+.xd-col-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--vs-border);
+  background: var(--vs-bg-soft);
+  flex-shrink: 0;
+}
+
+.xd-col-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vs-text);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xd-col-name:hover { color: var(--vs-accent); }
+
+.xd-col-accounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--vs-border);
+  background: var(--vs-bg-soft);
+  flex-shrink: 0;
+}
+
+.xd-col-account {
+  font-size: 11px;
+  color: var(--vs-text-muted);
+}
+
+.xd-col-tweets {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ── Tweet card ─────────────────────────────────────────── */
+.xd-tweet {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--vs-border);
+  display: flex;
+  gap: 10px;
+}
+
+.xd-tweet:hover { background: var(--vs-bg-soft); }
+
+.xd-avatar {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 50%;
+  background: var(--vs-accent-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vs-accent);
+}
+
+.xd-tweet-body { flex: 1; min-width: 0; }
+
+.xd-tweet-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.xd-author-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vs-text);
+}
+
+.xd-author-handle, .xd-tweet-time {
+  font-size: 12px;
+  color: var(--vs-text-muted);
+}
+
+.xd-tweet-text {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--vs-text);
+  word-break: break-word;
+  margin-bottom: 6px;
+}
+
+.xd-tweet-stats {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--vs-text-faint);
+}
+
+/* ── Error tags (per-account inline) ───────────────────── */
+.xd-err-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 10px;
+}
+
+.xd-err-tag {
+  font-size: 11px;
+  color: var(--vs-text-muted);
+  background: var(--vs-bg-soft);
+  border: 1px solid var(--vs-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+/* ── Column-level states (loading, error, empty) ────────── */
+.xd-col-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  color: var(--vs-text-muted);
+  font-size: 13px;
+}
+
+.xd-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--vs-border);
+  border-top-color: var(--vs-accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Edit panel ─────────────────────────────────────────── */
+.xd-panel {
+  width: 280px;
+  min-width: 280px;
+  border-left: 1px solid var(--vs-border);
+  background: var(--vs-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.xd-panel-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--vs-border);
+  font-size: 13px;
+  font-weight: 600;
+  gap: 8px;
+}
+
+.xd-panel-header span { flex: 1; }
+
+.xd-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.xd-panel-footer {
+  padding: 10px 12px;
+  border-top: 1px solid var(--vs-border);
+}
+
+.xd-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vs-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.xd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.xd-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  background: var(--vs-bg-soft);
+  border: 1px solid var(--vs-border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  color: var(--vs-text);
+}
+
+.xd-del-confirm {
+  font-size: 12px;
+  color: var(--vs-text-muted);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ── Settings view ──────────────────────────────────────── */
+.xd-settings {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.xd-settings-form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.xd-settings h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--vs-text);
+}
+
+/* ── No-key splash ──────────────────────────────────────── */
+.xd-splash {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--vs-text-muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 32px;
+}
+
+.xd-splash strong { color: var(--vs-text); }
+
+/* ── Icon buttons ───────────────────────────────────────── */
+.xd-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--vs-text-faint);
+  padding: 3px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xd-icon-btn:hover { color: var(--vs-text); background: var(--vs-bg-soft); }
+.xd-icon-btn:disabled { opacity: 0.3; cursor: default; }
+.xd-icon-btn:disabled:hover { color: var(--vs-text-faint); background: none; }
