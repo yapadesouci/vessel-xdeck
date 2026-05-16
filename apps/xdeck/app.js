@@ -18,6 +18,7 @@ let _activeView = null;
 async function switchView(id) {
   if (_activeView === id) return;
   _activeView = id;
+  vessel.sections.setActive(id);
   app.innerHTML = '';
   if (id === 'settings') {
     await renderSettings(app, () => switchView('feed'));
