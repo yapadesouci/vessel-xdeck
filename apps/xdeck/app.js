@@ -4,6 +4,8 @@ import { render as renderSettings } from './settings.js';
 
 const app = document.getElementById('app');
 
+let _activeView = null;
+
 await vessel.ready();
 
 vessel.sections.set([
@@ -14,7 +16,6 @@ vessel.sections.setActive('feed');
 vessel.sections.onSelect(id => switchView(id));
 switchView('feed');   // don't wait for onSelect
 
-let _activeView = null;
 async function switchView(id) {
   if (_activeView === id) return;
   _activeView = id;

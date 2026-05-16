@@ -2,6 +2,10 @@
 import { getColumns, setColumns, getSettings } from './state.js';
 import { createColumn } from './column.js';
 
+function _uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+
 // Module-level state, cleared on each render()
 let _colHandles = {};   // colId → { div, refresh }
 let _escHandler = null;
@@ -193,7 +197,7 @@ function _openPanel({ mode, col }) {
       if (!staged.name.trim()) { panel.querySelector('#panel-name').focus(); return; }
       const allCols = await getColumns();
       if (mode === 'add') {
-        allCols.push({ id: crypto.randomUUID(), name: staged.name.trim(), accounts: staged.accounts });
+        allCols.push({ id: _uid(), name: staged.name.trim(), accounts: staged.accounts });
       } else {
         const idx = allCols.findIndex(c => c.id === col.id);
         if (idx !== -1) allCols[idx] = { ...allCols[idx], name: staged.name.trim(), accounts: staged.accounts };
