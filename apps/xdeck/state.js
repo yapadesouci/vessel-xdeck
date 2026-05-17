@@ -3,7 +3,8 @@ const SETTINGS_KEY = 'xdeck:settings';
 
 const SETTINGS_DEFAULTS = {
   rapidApiKey: '',
-  rapidApiHost: 'twitter-api45.p.rapidapi.com'
+  rapidApiHost: 'twitter-api45.p.rapidapi.com',
+  refreshIntervalMinutes: 60
 };
 
 export async function getColumns() {

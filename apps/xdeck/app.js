@@ -1,10 +1,19 @@
 // apps/xdeck/app.js
 import { render as renderBoard } from './board.js';
 import { render as renderSettings } from './settings.js';
+import { getSettings } from './state.js';
 
 const app = document.getElementById('app');
 
-let _activeView = null;
+const feedEl     = document.createElement('div');
+const settingsEl = document.createElement('div');
+feedEl.id     = 'xd-view-feed';
+settingsEl.id = 'xd-view-settings';
+app.appendChild(feedEl);
+app.appendChild(settingsEl);
+
+let _activeView   = null;
+let _feedLoadedAt = null;
 
 await vessel.ready();
 
@@ -14,17 +23,27 @@ vessel.sections.set([
 ]);
 vessel.sections.setActive('feed');
 vessel.sections.onSelect(id => switchView(id));
-switchView('feed');   // don't wait for onSelect
+switchView('feed');
 
 async function switchView(id) {
   if (_activeView === id) return;
   _activeView = id;
   vessel.sections.setActive(id);
-  app.innerHTML = '';
+
+  feedEl.style.display     = id === 'feed'     ? '' : 'none';
+  settingsEl.style.display = id === 'settings' ? '' : 'none';
+
   if (id === 'settings') {
-    await renderSettings(app, () => switchView('feed'));
+    settingsEl.innerHTML = '';
+    await renderSettings(settingsEl, () => switchView('feed'));
   } else {
-    await renderBoard(app);
+    const settings   = await getSettings();
+    const intervalMs = (Number(settings.refreshIntervalMinutes) || 60) * 60 * 1000;
+    const stale      = !_feedLoadedAt || (Date.now() - _feedLoadedAt > intervalMs);
+    if (stale) {
+      _feedLoadedAt = Date.now();
+      await renderBoard(feedEl);
+    }
   }
   _activeView = null;
 }
